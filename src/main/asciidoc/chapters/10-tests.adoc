@@ -1,0 +1,32 @@
+== Check edge cases and extend the report
+
+A report can look correct on a typical day and fail on an empty one. The example uses a small `check` method that compares an expected value with the actual result. A mismatch throws an `AssertionError` with the test name and both values. These checks run every time you start the program.
+
+[source,java]
+----
+include::{java}[tag=tests,indent=0]
+----
+
+=== Make a test fail on purpose
+
+In `firstAtLeast`, temporarily change `>=` to `>` and run the program again. The test called `boundary` should fail. Order 107 is worth exactly 2,850 cents, so the changed code skips it and returns 105. The test at 3,000 cents still passes because no paid order lies exactly on that boundary. Restore `>=` before continuing.
+
+[cols="25,25,50",options="header"]
+|===
+|Input |Expected result |What the check protects
+|No orders |0 cents |An empty day is valid.
+|Only unpaid orders |No category keys |Excluded lines stay excluded.
+|One paid order |One winning ID |A second winner is optional.
+|Two equal values |Smaller ID first |The tie rule is explicit.
+|===
+
+=== Exercise on excluding small orders
+
+Calculate the combined value of paid orders worth at least €10.00. Decide where to put the threshold test before writing the code. A notebook costs less than €10.00, but the notebook in order 107 still contributes to a qualifying order.
+
+[source,java]
+----
+include::{java}[tag=exercise,indent=0]
+----
+
+Only order 101 drops out of the paid total. The expected answer is 12,800 − 900 = *11,900 cents*. Filtering individual lines would also remove parts of orders 103, 106 and 107. A test that checks only the number of qualifying orders would miss those lost amounts.

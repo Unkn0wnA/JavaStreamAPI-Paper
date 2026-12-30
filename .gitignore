@@ -1,0 +1,12 @@
+target/
+*.class
+*.log
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+
+
+# Local notes
+[Rr][Ee][Aa][Dd][Mm][Ee]2.[Mm][Dd]

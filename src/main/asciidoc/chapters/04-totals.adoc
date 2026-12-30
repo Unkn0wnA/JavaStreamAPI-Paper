@@ -1,0 +1,25 @@
+== Calculate paid revenue
+
+The shop counts an order only after payment. A useful way to check a stream expression is to write a loop whose decisions are easy to inspect. In the outer loop, `continue` skips an unpaid order. The inner loop adds each remaining line to a running total.
+
+[source,java]
+----
+include::{java}[tag=loop,indent=0]
+----
+
+=== Move from orders to lines
+
+Mapping with `Order::lines` gives a `Stream<List<Line>>`. Each element is still a list. To add individual lines, use `flatMap`. The lambda opens a stream for each order’s lines, and `flatMap` combines these streams into one sequence of lines. <<stream>>
+
+[source,java]
+----
+include::{java}[tag=stream,indent=0]
+----
+
+The five paid orders contribute 2, 2, 1, 2 and 2 lines respectively. These nine lines contain fifteen items because one line can represent several units. Counting lines instead of multiplying by quantity would miss six items.
+
+=== Verify the total independently
+
+Adding the five paid values from the original table gives 900 + 2,850 + 4,500 + 1,700 + 2,850 = *12,800 cents*. This calculation checks both implementations. Agreement between the methods alone would miss a mistake inside `Line.cents()`, which they share.
+
+The call to `mapToLong` produces a stream of primitive `long` values. Its terminal operation `sum()` adds those values and returns zero for an empty stream. The loop gives the same answer because it starts the accumulator at zero. <<longstream>>

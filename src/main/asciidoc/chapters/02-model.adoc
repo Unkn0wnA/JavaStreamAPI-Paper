@@ -1,0 +1,27 @@
+== Model the orders
+
+A shop sells notebooks for €3.50, pens for €2.00, mice for €25.00 and keyboards for €45.00. The sample uses one currency and whole cents. It ignores tax adjustments, returns and discounts. Each order has a unique ID, a payment status and a list of lines. Each line records a category, a quantity and a unit price.
+
+[cols="11,21,49,>19",options="header",stripes=even]
+|===
+|ID |Status |Contents |Value
+|101 |Paid |2 notebooks, 1 pen |€9.00
+|102 |Open |1 keyboard |€45.00
+|107 |Paid |1 mouse, 1 notebook |€28.50
+|104 |Cancelled |2 mice |€50.00
+|105 |Paid |1 keyboard |€45.00
+|106 |Paid |5 pens, 2 notebooks |€17.00
+|103 |Paid |1 mouse, 1 notebook |€28.50
+|108 |Open |1 notebook |€3.50
+|===
+
+=== Represent an order in Java
+
+[source,java]
+----
+include::{java}[tag=model,indent=0]
+----
+
+Java generates an accessor for each record component. For example, `order.lines()` returns the lines of one order. A record can still refer to a mutable list, so the compact constructor takes an unmodifiable copy. A later change to the caller’s list cannot change this order. <<records>> <<lists>>
+
+For order 101, the notebook line contributes 2 × 350 cents and the pen contributes 200 cents. The order total is 900 cents. Keeping that calculation in `Line.cents()` means every report applies the quantity in the same way.

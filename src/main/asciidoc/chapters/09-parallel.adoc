@@ -1,0 +1,30 @@
+== Understand parallel reduction
+
+A total can be calculated in parts. One worker could add orders 101 and 107 while another adds 105, 106 and 103. The two partial totals would be 3,750 and 9,050 cents. Their sum is 12,800 cents, just as in the sequential report.
+
+=== Combine partial results
+
+The call to `parallelStream()` allows Java to divide the work. The runtime decides how to split the input. The two groups above illustrate one valid split. The following method spells out the addition that `sum()` normally expresses more directly. <<pipeline>> <<longstream>>
+
+[source,java]
+----
+include::{java}[tag=parallel,indent=0]
+----
+
+The first argument to `reduce` is the _identity_. Adding zero leaves every possible subtotal unchanged. The second argument is an _associative_ operation. For these whole-cent values, changing the grouping of additions leaves the final sum unchanged. Both properties matter when separate pieces are combined.
+
+=== Try the wrong starting value
+
+Consider prices of 7 and 8 cents. Suppose a programmer wants to add a single handling fee of 1 cent and uses 1 as the starting value in a reduction. Compare two possible ways of splitting the same input.
+
+[cols="37,48,>15",options="header"]
+|===
+|Calculation |Expression |Cents
+|One group, start at 1 |1 + 7 + 8 |16
+|Two groups, start at 1 |(1 + 7) + (1 + 8) |17
+|Two groups, fee at end |(0 + 7) + (0 + 8) + 1 |16
+|===
+
+The fee belongs after the reduction. Using 1 violates the identity requirement, so the first two rows illustrate why the answer can depend on the split.
+
+Keep intermediate operations free of changes to shared state. Appending IDs to one shared `ArrayList` from parallel workers can lose updates. A collector lets Java build and combine partial containers. For eight orders the sequential version is easier to inspect. This experiment measures correctness and provides no evidence of a speed increase. <<collector>>

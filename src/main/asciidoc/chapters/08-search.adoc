@@ -1,0 +1,35 @@
+== Find the first qualifying order
+
+A support agent needs the first paid order worth at least €30.00 in the imported list. Sorting by amount would change which qualifying order appears first.
+
+[source,java]
+----
+include::{java}[tag=search,indent=0]
+----
+
+=== Trace the search
+
+At 3,000 cents, the sequential search can stop at order 105.
+
+[cols="11,23,66",options="header"]
+|===
+|ID |Paid amount |Decision
+|101 |€9.00 |Below the threshold. Continue.
+|102 |Open |Skip before calculating its amount.
+|107 |€28.50 |Below the threshold. Continue.
+|104 |Cancelled |Skip despite the €50.00 face value.
+|105 |€45.00 |Return this ID and stop.
+|===
+
+The terminal operation `findFirst()` can finish as soon as the first match is known. This is called short-circuiting. At a threshold of 2,850 cents the answer changes to 107. The method `findAny()` would also be unsuitable because the caller depends on which match comes first. <<stream>>
+
+=== Handle a missing result
+
+At 4,501 cents, no paid order qualifies. Java represents that outcome with `Optional.empty()`. An `Optional<Integer>` contains either an ID or no value. This lets the caller choose how to handle absence without reserving a special number for it. <<optional>>
+
+[source,java]
+----
+include::{java}[tag=message,indent=0]
+----
+
+Here `map` acts on the optional result. It builds a label only when an ID exists. Otherwise the agent sees the fallback message.

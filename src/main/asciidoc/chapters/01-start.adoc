@@ -1,0 +1,34 @@
+== Run your first report
+
+A school shop has one voucher for each of its two largest paid orders. One order is clearly the largest. Two others tie for second place. If the shop imports the same orders in a different sequence tomorrow, should a different customer receive the second voucher?
+
+This guide uses that question to explore the Java Stream API. You will build a report from eight orders, check it against a loop and test the ranking against every possible input order. You need basic Java experience with methods, lists and loops. No knowledge of streams is assumed.
+
+=== Get the code running
+
+The {repo} Git repository contains the sample on branch `main`. Open the file `src/main/java/OrderReport.java` to follow the examples.
+
+Install a JDK 21 distribution and open a terminal in the repository root, next to `pom.xml`. Run these two commands. The first should identify Java 21. The second uses the Java launcher’s source-file mode to compile and run the entire example in one step. <<launcher>>
+
+[source,shell]
+----
+java --version
+java src/main/java/OrderReport.java
+----
+
+=== Check the output
+
+The program needs no database, network connection or external Java library. Its first five lines give you reference values for the rest of the guide.
+
+[source,text]
+----
+Paid IDs: [101, 107, 105, 106, 103]
+Paid cents: 12800
+By category: {Paper=2100, Pens=1200, Tech=9500}
+Top two: [105, 103]
+First >= 3000: 105
+----
+
+Read the first and fourth lines together. Order 107 appears before 103 in the paid list, yet 103 wins the second voucher. Chapter 6 explains the rule behind that result. The last line of a successful run says `All checks passed.`
+
+The listings use methods from the same Java class. Open the source file alongside the guide to see their imports, input data and calls from `main`.

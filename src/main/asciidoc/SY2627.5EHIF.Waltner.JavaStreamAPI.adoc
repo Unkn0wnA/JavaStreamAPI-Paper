@@ -1,0 +1,43 @@
+= Java Stream API: A Starter’s Guide to Order Analysis
+Adrian Waltner
+:revdate: 5EHIF, School Year 2026/27
+:doctype: book
+:lang: en
+:toc:
+:toc-title: Contents
+:toclevels: 2
+:sectnums:
+:sectnumlevels: 1
+:chapter-signifier:
+:chapter-label:
+:pdf-theme: spengergasse
+:source-highlighter: rouge
+:rouge-style: github
+:java: {sourcedir}/OrderReport.java
+:repo: JavaStreamAPI
+:api: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util
+
+include::chapters/01-start.adoc[]
+
+include::chapters/02-model.adoc[]
+
+include::chapters/03-pipeline.adoc[]
+
+include::chapters/04-totals.adoc[]
+
+include::chapters/05-groups.adoc[]
+
+include::chapters/06-ranking.adoc[]
+
+include::chapters/07-experiment.adoc[]
+
+include::chapters/08-search.adoc[]
+
+include::chapters/09-parallel.adoc[]
+
+include::chapters/10-tests.adoc[]
+
+include::chapters/11-conclusion.adoc[]
+
+include::chapters/12-sources.adoc[]
+

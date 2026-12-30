@@ -1,0 +1,20 @@
+== Rank orders and resolve ties
+
+The shop awards exactly two vouchers when at least two orders qualify. Higher paid amounts rank first. If two amounts match, the smaller order ID wins. This second rule is a choice made by the shop. An ID alone says nothing about when an order was placed.
+
+=== Calculate each amount once
+
+Sorting can compare the same order several times. Mapping each paid order to an `Amount` first keeps the calculation of its total outside the comparator.
+
+[source,java]
+----
+include::{java}[tag=rank,indent=0]
+----
+
+=== Read the comparator from left to right
+
+The call to `reversed()` puts larger amounts first. Only when amounts match does `thenComparingInt` compare IDs in ascending order. Moving `reversed()` to the end would reverse both comparisons and reward the larger ID in a tie. <<comparator>>
+
+For the sample, the sorted IDs are 105, 103, 107, 106 and 101. Calling `limit(2)` now gives *105 and 103*. If you limit the paid stream before sorting, only 101 and 107 enter the comparison. Order 105 never gets a chance to win.
+
+The call to `map(Amount::id)` drops the amounts after the ranking is complete. Keeping them until then lets the comparator access both fields. If the shop wants to print the values on the vouchers, return a `List<Amount>` and omit that final mapping.

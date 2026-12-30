@@ -1,0 +1,143 @@
+extends: default
+brand:
+  text_color: #333333
+  primary_color: #ac0e31
+  link_color: $brand_primary_color
+  literal_color: #b12146
+font:
+  catalog:
+    # Noto Serif supports Latin, Latin-1 Supplement, Latin Extended-A, Greek, Cyrillic, Vietnamese & an assortment of symbols
+    Noto Serif:
+      normal: notoserif-regular.ttf
+      bold: notoserif-bold.ttf
+      italic: notoserif-italic.ttf
+      bold_italic: notoserif-bold-italic.ttf
+    Knack:
+      normal: knack-codeblock.ttf
+      bold: knack-codeblock-bold.ttf
+      italic: knack-codeblock-italic.ttf
+      bold_italic: knack-codeblock-bold-italic.ttf
+    M+ 1mn:
+      normal: GEM_FONTS_DIR/mplus1mn-regular-subset.ttf
+      bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
+      italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
+  fallbacks:
+    - Knack
+base:
+  align: left
+  font_family: Noto Serif
+  font_size: 10.4
+  font_color: $brand_text_color
+  line_height: 1.32
+page:
+  layout: portrait
+  margin: [25mm, 21mm, 23mm, 21mm]
+  size: A4
+title_page:
+  text_align: left
+  logo:
+    align: right
+    image: image:spengergasse-logo.png[pdfwidth=48%]
+    top: 2%
+  title:
+    top: 27%
+    font_size: 35
+    font_style: bold
+    font_color: $brand_text_color
+    line_height: 1.15
+  subtitle:
+    font_color: $brand_primary_color
+    font_size: 20
+    line_height: 1.4
+  authors:
+    margin_top: 35mm
+    font_size: 15
+  revision:
+    margin_top: 5
+    font_size: 11
+toc:
+  align: left
+  font_size: 11
+  line_height: 1.4
+  h2_font_size: 9.5
+  h2_font_color: '555555'
+  h1_font_style: bold
+  h1_font_color: $brand_primary_color
+  indent: 14
+prose:
+  margin_bottom: 8
+block:
+  margin_top: 5
+  margin_bottom: 8
+heading:
+  font_color: $brand_primary_color
+  font_style: bold
+  line_height: 1.2
+  margin_top: 10
+  margin_bottom: 8
+  h1_font_size: 19
+  h1_margin_bottom: 15
+  h2_font_size: 14
+  h2_font_color: '30343B'
+  h3_font_size: 12
+link:
+  font_color: $brand_link_color
+header:
+  height: 19mm
+  line_height: 1
+  font_size: 9
+  font_color: '666666'
+  recto:
+    left:
+      content: 'Java Stream API'
+    right:
+      content: image:spengergasse-logo.png[pdfwidth=24%]
+  verso:
+    left:
+      content: 'Java Stream API'
+    right:
+      content: image:spengergasse-logo.png[pdfwidth=24%]
+footer:
+  height: 17mm
+  line_height: 1
+  font_size: 9
+  font_color: '666666'
+  recto:
+    left:
+      content: 'Adrian Waltner, 5EHIF'
+    right:
+      content: '{chapter-title}    /    *{page-number}*'
+  verso:
+    left:
+      content: 'Adrian Waltner, 5EHIF'
+    right:
+      content: '{chapter-title}    /    *{page-number}*'
+image:
+  align: center
+table:
+  font_size: 10
+  border_color: 'CCD0D3'
+  grid_color: 'DADDE0'
+  cell_padding: [3, 5, 3, 5]
+  head:
+    background_color: 'F5E9ED'
+    font_color: '77102C'
+  body:
+    stripe_background_color: 'F7F8F9'
+caption:
+  font_color: $brand_primary_color
+  font_size: 9
+codespan:
+  font_color: $brand_literal_color
+  font_family: Knack
+  font_size: 0.94em
+code:
+  font_family: Knack
+  font_size: 9.4
+  line_height: 1.17
+  background_color: 'F5F6F7'
+  border_color: 'E1E3E5'
+  border_width: 0.5
+  border_radius: 1
+  padding: [8, 10, 8, 10]

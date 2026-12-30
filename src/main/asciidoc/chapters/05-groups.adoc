@@ -1,0 +1,29 @@
+== Group revenue by category
+
+The shop wants to know how much each product category contributed to the €128.00 total. Order 107 contains a mouse and a notebook. Assigning the whole order to Tech would give that category €3.50 too much and Paper €3.50 too little. The overall total would still appear correct.
+
+=== Choose a key and a calculation
+
+The helper `paidLines` already returns elements at the right level. Each line has exactly one category. The terminal operation `collect` takes a collector that describes how to build a result from those lines. This version of `groupingBy` takes three arguments. <<collectors>>
+
+[source,java]
+----
+include::{java}[tag=group,indent=0]
+----
+
+First, `Line::category` decides which key receives each line. Next, `TreeMap::new` creates a map that keeps these string keys in their natural order. Finally, `summingLong` adds the line values for each key. The resulting map holds one number per category. <<tree>>
+
+=== Reconcile the subtotals
+
+[cols="22,59,>19",options="header"]
+|===
+|Category |Independent calculation |Revenue
+|Paper |6 notebooks at €3.50 |€21.00
+|Pens |6 pens at €2.00 |€12.00
+|Tech |2 mice at €25.00 and 1 keyboard at €45.00 |€95.00
+|*Total* |*15 items on 9 lines* |*€128.00*
+|===
+
+Check the categories individually before adding them. The notebook in order 107 must appear under Paper. The two mice in cancelled order 104 must contribute nothing to Tech. These two checks catch different errors, even when a plausible total hides one of them.
+
+If the input contains no paid orders, the result is an empty map. A chart that always needs three bars must supply missing categories itself. For instance, `totals.getOrDefault("Tech", 0L)` returns zero when the map has no Tech entry.

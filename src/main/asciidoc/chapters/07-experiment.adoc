@@ -1,0 +1,29 @@
+== Test all 40,320 input orders
+
+Suppose the import tool lists order 103 before 107 on Monday and reverses them on Tuesday. Would a ranking by amount alone still award vouchers to the same people? An ordered stream uses a stable sort. Elements that the comparator considers equal keep their relative input order. That guarantee makes this question testable. <<stream>>
+
+=== Change one thing at a time
+
+The experiment keeps the eight original orders and their prices fixed. It changes only their positions in the input list. The first position has eight possible choices, the next has seven, and so on. Multiplying these choices gives 8! = 40,320 permutations.
+
+The program copies the sample into a mutable `ArrayList`. At each depth, the method swaps one candidate into position, processes the remaining positions and undoes the swap. Undoing it restores the starting point for the next candidate.
+
+[source,java]
+----
+include::{java}[tag=swaps,indent=0]
+----
+
+At the end of each branch the program calls `topTwo` twice on the same list. It counts which ID finishes second under `BY_VALUE` and verifies that `RANK` returns the pair `[105, 103]`. A single unexpected pair stops the run.
+
+=== Results from the Java 21 run
+
+[cols="3,>2,>2",options="header"]
+|===
+|Comparison rule |103 in second place |107 in second place
+|Amount only |20,160 |20,160
+|Amount, then ascending ID |40,320 |0
+|===
+
+Order 105 wins first place in every run. For each arrangement with 103 ahead of 107, swapping just those two orders creates a partner arrangement with 107 ahead. That symmetry explains the exact 50–50 split under the first rule.
+
+The second rule gives the same winners for every arrangement of this dataset. It relies on unique IDs. If a data import can contain two records with the same ID and value, the shop must first decide whether those records describe one order or two.

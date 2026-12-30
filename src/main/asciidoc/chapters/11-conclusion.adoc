@@ -1,0 +1,25 @@
+== Choose a stream or a loop
+
+The two revenue methods agree on 12,800 cents. They make different parts of the computation easy to see. The loop shows where the total changes and where execution skips an order. The stream names the input, the transformation and the result. The decision depends on what the next reader will need to change.
+
+=== A decision guide for this project
+
+[cols="27,25,48",options="header"]
+|===
+|Task |Choice |Reason
+|Extract paid IDs |Stream |A filter and a mapping express the full rule.
+|Add two levels of data |Either version |The loop exposes both levels. The stream reuses `paidLines`.
+|Group by category |Collector |One expression identifies the key and the subtotal.
+|Generate permutations |Loop and recursion |Each swap must be undone at a specific point.
+|Find the first match |Sequential stream |The search preserves input order and can stop early.
+|===
+
+The voucher example shows why the business rule matters more than the syntax. Both versions sorted correctly by amount. Only the version with a second key awarded the same vouchers across all 40,320 arrangements. If the shop later wants to favour the earliest payment, the model needs a payment timestamp. The order ID cannot reliably answer that question.
+
+The guide assumes valid order data, modest quantities and values that fit into a `long`. A real shop would also need rules for duplicate records, prices in different currencies and refunds. Those decisions change the meaning of revenue before a stream processes a single line.
+
+=== Rebuild the guide from source
+
+The repository includes the Spengergasse Asciidoctor project. Run `./mvnw` on macOS or Linux, or `.\mvnw.cmd` in Windows PowerShell, from the project root. The first build downloads Maven and its dependencies. The PDF appears in `target/asciidoc/pdf/`. <<maven>>
+
+The AsciiDoc chapters include tagged methods from `OrderReport.java`. When you change a method, rerun the Java checks and rebuild the PDF. Asciidoctor will pick up the revised listing. Check explanatory text and expected results separately. <<tags>>

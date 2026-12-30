@@ -1,0 +1,29 @@
+== Build a stream pipeline
+
+Start with the simplest question in the report. Which order IDs belong to paid orders? The answer should keep the sequence in the input file. A `List` stores the orders and lets you access them again. A stream describes one traversal through the data. A sequence of operations on that stream is called a pipeline. <<pipeline>>
+
+[source,java]
+----
+include::{java}[tag=ids,indent=0]
+----
+
+=== Follow one element
+
+The call to `orders.stream()` creates a sequential stream. The method reference `Order::paid` is a compact way to write the lambda expression `order -> order.paid()`. The arrow separates the input parameter from the expression that computes the result.
+
+The predicate passed to `filter` decides whether an element continues. For order 101 the predicate returns `true`, so `map` extracts the number 101. Order 102 is open, so the predicate returns `false`. Its ID never reaches the output. The same decision repeats for each remaining order.
+
+[cols="2,2,3",options="header"]
+|===
+|Operation |Result type |Effect on the sample
+|`stream()` |`Stream<Order>` |Starts with eight orders.
+|`filter` |`Stream<Order>` |Keeps five paid orders.
+|`map` |`Stream<Integer>` |Extracts five IDs.
+|`toList()` |`List<Integer>` |Collects them in input order.
+|===
+
+=== Know when work begins
+
+Both `filter` and `map` are intermediate operations. They describe work that can wait until a terminal operation needs the result. This behaviour is called _lazy evaluation_. The table shows logical steps. Java can pass one element through both operations without building a list between them. <<pipeline>>
+
+Here `toList()` triggers the traversal and returns an unmodifiable list. Trying to append another ID will fail. If another report needs the original orders, start again with `orders.stream()`. A stream that has already supplied a terminal result is consumed. <<stream>>

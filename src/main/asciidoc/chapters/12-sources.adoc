@@ -1,0 +1,24 @@
+[bibliography]
+== References and sample code
+
+The Java references below describe Java SE 21. The sample data, calculations and permutation results can be reproduced from the accompanying repository. All online references were accessed on 30 December 2026.
+
+* [[[launcher,1]]] Oracle. https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html[The java Command]. See “Using Source-File Mode to Launch Single-File Source-Code Programs”.
+* [[[records,2]]] Oracle. https://docs.oracle.com/en/java/javase/21/language/records.html[Record Classes]. Record components, accessors and compact constructors.
+* [[[lists,3]]] Oracle. {api}/List.html[List]. See `copyOf` and unmodifiable lists.
+* [[[pipeline,4]]] Oracle. {api}/stream/package-summary.html[Package java.util.stream]. Stream operations, pipelines, parallelism and side effects.
+* [[[stream,5]]] Oracle. {api}/stream/Stream.html[Stream]. See `filter`, `map`, `flatMap`, `sorted`, `limit`, `findFirst` and `toList`.
+* [[[longstream,6]]] Oracle. {api}/stream/LongStream.html[LongStream]. Primitive streams, `sum` and the contract of `reduce`.
+* [[[collectors,7]]] Oracle. {api}/stream/Collectors.html[Collectors]. The three-argument version of `groupingBy` and the `summingLong` collector.
+* [[[tree,8]]] Oracle. {api}/TreeMap.html[TreeMap]. Key ordering with the default constructor.
+* [[[comparator,9]]] Oracle. {api}/Comparator.html[Comparator]. See `comparingLong`, `reversed` and `thenComparingInt`.
+* [[[optional,10]]] Oracle. {api}/Optional.html[Optional]. Empty results, `map` and `orElse`.
+* [[[collector,11]]] Oracle. {api}/stream/Collector.html[Collector]. Partitioning and combining result containers.
+* [[[maven,12]]] Asciidoctor. https://docs.asciidoctor.org/maven-tools/latest/plugin/introduction/[Asciidoctor Maven Plugin]. Project configuration and the `process-asciidoc` goal.
+* [[[tags,13]]] Asciidoctor. https://docs.asciidoctor.org/asciidoc/latest/directives/include-tagged-regions/[Include Content by Tagged Regions]. Extracting source listings from an external file.
+
+*Companion Git repository*
+
+The accompanying Git repository is {repo}. On branch `main`, run `src/main/java/OrderReport.java` to reproduce the report and the permutation experiment. See `README.md` for the expected output and the PDF build instructions.
+
+The AsciiDoc source files are in `src/main/asciidoc/`. The project adapts the supplied Spengergasse document template and its Maven wrapper.
