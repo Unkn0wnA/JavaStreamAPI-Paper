@@ -13,8 +13,8 @@ Adrian Waltner
 :pdf-theme: spengergasse
 :source-highlighter: rouge
 :rouge-style: github
-:java: {sourcedir}/OrderReport.java
-:repo: JavaStreamAPI
+:java: ../../java/OrderReport.java
+:repo:  https://github.com/Unkn0wnA/JavaStreamAPI-Paper[JavaStreamAPI-Paper]
 :api: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util
 
 include::chapters/01-start.adoc[]
